@@ -1,37 +1,35 @@
-
-name: Deploy Frontend to AWS S3
+name: Deploy Student Management Frontend to AWS S3
 
 on:
   push:
     branches:
       - main
 
-permissions:
-  id-token: write
-  contents: read
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Download repository files
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Verify index.html
-        run: test -f student-management-frontend/index.html
+      # Step 2: Verify frontend files
+      - name: Verify Frontend Files
+        run: |
+          test -f student-management-frontend/index.html
+          test -f student-management-frontend/style.css
+          test -f student-management-frontend/script.js
 
+      # Step 3: Configure AWS credentials using IAM User
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-1
 
-      - name: Deploy to S3
+      # Step 4: Deploy frontend files to S3
+      - name: Deploy to AWS S3
         run: |
-          aws s3 sync . s3://${{ vars.S3_BUCKET_NAME }} \
-            --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --exclude "README.md" \
-            --exclude "TASK1.md"
+          aws s3 sync ./student-management-frontend/ s3://${{ vars.S3_BUCKET_NAME }}/
