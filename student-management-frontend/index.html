@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System — College Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="dashboard-heading">Student Management System</h1>
+          <p class="brand-subtitle">Academic Records &amp; Enrollment Portal</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Dashboard Navigation">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#registration-section" class="nav-link">Register Student</a>
+        <a href="#records-section" class="nav-link">Student Records</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="container main-content">
+    <!-- Summary Statistics Section -->
+    <section id="overview" class="stats-grid" aria-label="Dashboard Summary">
+      <article class="stat-card">
+        <div class="stat-icon stat-icon-primary" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Total Students</p>
+          <p id="total-students-count" class="stat-value">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon stat-icon-success" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Active Departments</p>
+          <p id="total-departments-count" class="stat-value">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon stat-icon-accent" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Storage Mode</p>
+          <p class="stat-value stat-value-sm">LocalStorage</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Student Registration Form -->
+      <section id="registration-section" class="card form-card" aria-labelledby="form-title">
+        <div class="card-header">
+          <div>
+            <h2 id="form-title">Student Registration</h2>
+            <p class="card-subtitle">Enroll a new student into the academic directory.</p>
+          </div>
+        </div>
+
+        <form id="student-form" novalidate>
+          <div class="form-group">
+            <label for="student-name">Student Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="student-name"
+              name="studentName"
+              placeholder="e.g., Aarav Sharma"
+              autocomplete="name"
+              required
+            />
+            <span class="error-message" id="error-student-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="register-number">Register Number <span class="required">*</span></label>
+            <input
+              type="text"
+              id="register-number"
+              name="registerNumber"
+              placeholder="e.g., 21CSE045"
+              required
+            />
+            <span class="error-message" id="error-register-number"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g., aarav.sharma@college.edu"
+              autocomplete="email"
+              required
+            />
+            <span class="error-message" id="error-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="e.g., 9876543210"
+              maxlength="15"
+              required
+            />
+            <span class="error-message" id="error-phone"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="department">Department <span class="required">*</span></label>
+              <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="CSE">Computer Science (CSE)</option>
+                <option value="IT">Information Technology (IT)</option>
+                <option value="AI & DS">AI &amp; Data Science</option>
+                <option value="ECE">Electronics &amp; Comm. (ECE)</option>
+                <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                <option value="MECH">Mechanical (MECH)</option>
+                <option value="CIVIL">Civil Engineering</option>
+              </select>
+              <span class="error-message" id="error-department"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="year-of-study">Year of Study <span class="required">*</span></label>
+              <select id="year-of-study" name="yearOfStudy" required>
+                <option value="">Select Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+              <span class="error-message" id="error-year-of-study"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="20" y1="8" x2="20" y2="14" />
+                <line x1="23" y1="11" x2="17" y2="11" />
+              </svg>
+              Register Student
+            </button>
+            <button type="reset" class="btn btn-secondary" id="reset-form-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Student Records Table -->
+      <section id="records-section" class="card table-card" aria-labelledby="records-title">
+        <div class="card-header records-header">
+          <div>
+            <h2 id="records-title">Student Records</h2>
+            <p class="card-subtitle">Search, review, and manage enrolled student records.</p>
+          </div>
+
+          <div class="records-toolbar">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search by name or register number..."
+                aria-label="Search students by name or register number"
+              />
+            </div>
+
+            <button
+              type="button"
+              id="restore-samples-btn"
+              class="btn btn-outline btn-sm"
+              title="Load sample student records"
+            >
+              Load Sample Data
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="students-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Register No.</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body">
+              <!-- Rows injected dynamically by script.js -->
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state hidden">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+            <h3 id="empty-state-title">No student records available</h3>
+            <p id="empty-state-message">Register a new student using the form or load sample records to get started.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Student Management System &bull; Frontend CI/CD Workshop (Task 1)</p>
+      <p>Static Site Hosted on AWS S3 &amp; Deployed via GitHub Actions</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
