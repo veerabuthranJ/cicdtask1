@@ -1,0 +1,49 @@
+
+name: Deploy Student Management Frontend to AWS S3
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout GitHub repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Verify frontend files
+      - name: Verify Frontend Files
+        run: |
+          echo "Checking frontend files..."
+          test -f student-management-frontend/index.html
+          test -f student-management-frontend/style.css
+          test -f student-management-frontend/script.js
+          echo "All frontend files found successfully!"
+
+      # Step 3: Configure AWS credentials using IAM User
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
+
+      # Step 4: Verify AWS identity
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      # Step 5: Deploy frontend to AWS S3
+      - name: Deploy to AWS S3
+        run: |
+          aws s3 sync ./student-management-frontend/ s3://${{ vars.S3_BUCKET_NAME }}/
+
+      # Step 6: Deployment confirmation
+      - name: Deployment Completed
+        run: echo "Student Management Frontend deployed successfully!"
